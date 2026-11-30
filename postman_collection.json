@@ -1,0 +1,87 @@
+{
+  "info": {
+    "name": "CodeAlpha Event Registration API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Postman collection for CodeAlpha Backend Task 2: Event Registration System."
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8000" },
+    { "key": "accessToken", "value": "" },
+    { "key": "eventId", "value": "1" },
+    { "key": "registrationId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/health/" }
+    },
+    {
+      "name": "Register Account",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"attendee@example.com\",\n  \"password\": \"StrongPassword123!\",\n  \"first_name\": \"Sami\",\n  \"last_name\": \"Ahmed\",\n  \"role\": \"attendee\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/register/"
+      }
+    },
+    {
+      "name": "Login (JWT)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"organizer1@codealpha.local\",\n  \"password\": \"DemoPassword123!\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/login/"
+      }
+    },
+    {
+      "name": "List Events",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/events/?upcoming=true" }
+    },
+    {
+      "name": "Get Event Detail",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/events/{{eventId}}/" }
+    },
+    {
+      "name": "Register for Event",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"notes\": \"Front row preference\"\n}" },
+        "url": "{{baseUrl}}/api/events/{{eventId}}/register/"
+      }
+    },
+    {
+      "name": "My Registrations",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": "{{baseUrl}}/api/registrations/me/"
+      }
+    },
+    {
+      "name": "Cancel Registration",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": "{{baseUrl}}/api/registrations/{{registrationId}}/cancel/"
+      }
+    },
+    {
+      "name": "Export Event Attendees CSV (Organizer)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": "{{baseUrl}}/api/events/{{eventId}}/registrations/?format=csv"
+      }
+    }
+  ]
+}
